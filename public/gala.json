@@ -1,0 +1,67 @@
+[
+    {
+      "id": 1,
+      "title": "Hopeful Hearts Gala",
+      "image": "hopeful_hearts_gala.jpg",
+      "price": "$100",
+      "description": "Join us for the Hopeful Hearts Gala, an elegant evening dedicated to supporting children in need. Your generous contribution will help provide education, healthcare, and a brighter future for underprivileged youth. Together, let's make a lasting impact and bring hope into the lives of those who need it most.",
+      "color": "#FF5733"
+    },
+    {
+      "id": 2,
+      "title": "Shining Stars Fundraiser",
+      "image": "shining_stars_fundraiser.jpg",
+      "price": "$150",
+      "description": "Embrace the opportunity to make a difference by attending our Shining Stars Fundraiser. Your generous donation will empower communities and transform lives. Join us under the starry night as we come together for a cause that lights up the lives of those in need.",
+      "color": "#D32F2F"
+    },
+    {
+      "id": 3,
+      "title": "Compassion for All Ball",
+      "image": "compassion_for_all_ball.jpg",
+      "price": "$200",
+      "description": "Come together for a night of elegance and compassion at the Compassion for All Ball. Your support will enable us to provide essential resources and relief to those facing adversity. Let's dance, dine, and make a positive impact on the lives of those who need it most.",
+      "color": "#1976D2"
+    },
+    {
+      "id": 4,
+      "title": "Giving Back Gala",
+      "image": "giving_back_gala.jpg",
+      "price": "$125",
+      "description": "Be part of a cause that changes lives at the Giving Back Gala. This is an opportunity to contribute to the community and create a positive impact for all. Join us in giving back to those who are in need of support and care.",
+      "color": "#4CAF50"
+    },
+    {
+      "id": 5,
+      "title": "Unity in Action Benefit",
+      "image": "unity_in_action_benefit.jpg",
+      "price": "$175",
+      "description": "Join hands in unity for a night of purpose and impact at the Unity in Action Benefit. Your participation will help strengthen communities and foster positive change. Together, let's take action for a better tomorrow.",
+      "color": "#FF9800"
+    },
+    {
+      "id": 6,
+      "title": "Together We Rise Soirée",
+      "image": "together_we_rise_soiree.jpg",
+      "price": "$180",
+      "description": "Celebrate the power of unity and resilience at the Together We Rise Soirée. Your contribution will support initiatives that uplift and inspire communities. Join us for an evening of togetherness and make a lasting impact.",
+      "color": "#9C27B0"
+    },
+    {
+      "id": 7,
+      "title": "Hope for a Cause Gala",
+      "image": "hope_for_a_cause_gala.jpg",
+      "price": "$120",
+      "description": "Every gesture of hope counts. Attend the Hope for a Cause Gala and be a beacon of light for those in need, as we work together to create a better tomorrow. Join us in spreading hope and making a positive change.",
+      "color": "#FFC107"
+    },
+    {
+      "id": 8,
+      "title": "Caring Hearts Charity Ball",
+      "image": "caring_hearts_charity_ball.jpg",
+      "price": "$190",
+      "description": "Extend your caring hand to make a lasting impact at the Caring Hearts Charity Ball. The event aims to provide essential resources and support for those facing adversity. Join us in caring for the hearts that need it most.",
+      "color": "#03A9F4"
+    }
+]
+  
