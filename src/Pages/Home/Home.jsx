@@ -4,6 +4,7 @@ import Footer from "../Footer/Footer";
 import Navbar from "../Navbar/Navbar";
 import Cards from "../ServiceCard/Cards";
 import EventPortfolio from "../EventPortfolio/EventPortfolio";
+import FutureSection from "../FutureSection/FutureSection";
 
 const Home = () => {
     
@@ -24,6 +25,8 @@ const Home = () => {
                 </div>
 
             </div>
+
+            <FutureSection></FutureSection>
 
             <Footer></Footer>
         </div>

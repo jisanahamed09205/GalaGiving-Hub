@@ -1,7 +1,7 @@
 
 const Footer = () => {
     return (
-        <footer className="footer footer-center p-10 bg-white">
+        <footer className="footer mt-10 footer-center p-10 bg-base">
             <aside>
                 <img src="/logo2.png" alt="" />
                 <p className="font-bold">
