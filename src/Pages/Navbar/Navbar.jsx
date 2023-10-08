@@ -26,7 +26,7 @@ const Navbar = () => {
     </>
 
     return (
-        <div className="navbar bg-base-100">
+        <div className="navbar bg-base-100 mt-4">
             <div className="navbar-start">
                 <div className="dropdown">
                     <label tabIndex={0} className=" lg:hidden">
@@ -36,7 +36,7 @@ const Navbar = () => {
                         {navLinks}
                     </ul>
                 </div>
-                <a className="btn normal-case text-xl"><img src="/logo2.png" alt="" />GalaGiving Hub</a>
+                <a className="flex items-center font-bold normal-case text-2xl"><img src="/logo2.png" alt="" />Charity Gala</a>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className=" text-xl menu menu-horizontal px-1">

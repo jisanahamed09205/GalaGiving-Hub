@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 
-const Root = () => {
+const MainLyout = () => {
     return (
         <div className="max-w-6xl mx-auto">
             <Outlet></Outlet>
@@ -8,4 +8,4 @@ const Root = () => {
     );
 };
 
-export default Root;
+export default MainLyout;

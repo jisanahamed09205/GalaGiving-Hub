@@ -1,17 +1,28 @@
 import { createBrowserRouter } from "react-router-dom";
-import Root from "../layouts/Root";
 import Home from "../Pages/Home/Home";
 import ErrorPage from "../Pages/errorPage/ErrorPage";
+import MainLyout from "../layouts/MainLayout";
+import Login from "../Pages/Login/Login";
+import SignUp from "../SignUp/SignUp";
 
 const router = createBrowserRouter([
     {
         path:'/',
-        element: <Root></Root>,
+        element: <MainLyout></MainLyout>,
         errorElement: <ErrorPage></ErrorPage>,
         children:[
             {
                 path:'/',
-                element: <Home></Home>
+                element: <Home></Home>,
+                loader: () => fetch('/gala.json')
+            },
+            {
+                path: '/login',
+                element: <Login></Login>
+            },
+            {
+                path: '/register',
+                element: <SignUp></SignUp>
             }
         ]
     }
