@@ -1,32 +1,55 @@
 
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from '../Navbar/Navbar';
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { AuthContext } from '../../Provider/AuthProvider';
+// import swal from "sweetalert";
+// swal("Error!", "Email Already in use!", "warning")
+// swal("Successfull!", "Your Registration Success!", "success")
 
 
 const Login = () => {
     
-    const {signIn} = useContext(AuthContext);
+    const {login} = useContext(AuthContext);
+
+    const location = useLocation();
+    // console.log('login page location',location);
+    const navigate = useNavigate();
+
+    // toast
+    // const [loginError, setLoginError] = useState('');
+
+    // const [loginSuccess,setLoginSuccess] =useState('');
+    //toast
 
     const handleLogin = e => {
         e.preventDefault();
         // console.log(e.currentTarget);
-        const form = new FormData(e.currentTarget)
+        // const form = new FormData(e.currentTarget)
         // console.log(form.get('email'));
         // console.log(form.get('password'));
-        const email = form.get('email');
-        const password = form.get('password')
+        // const email = form.get('email');
+        // const password = form.get('password')
+        const email = e.target.email.value;
+        const password = e.target.password.value;
         console.log(email,password);
 
+        //reset error
+        // setLoginError('');
+        // setLoginSuccess('');
+
         //login user
-        signIn(email,password)
-            .then(result=>{
-                console.log(result.user);
-            })
-            .catch(error=>{
-                console.error(error);
-            })
+        login(email,password)
+        .then(result=>{
+            console.log(result.user);
+
+            navigate(location?.state ? location.state : '/');
+
+        })
+
+        .catch(error=>{
+            console.error(error);
+        })
     }
 
     return (

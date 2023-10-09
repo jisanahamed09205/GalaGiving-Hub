@@ -11,15 +11,20 @@ const AuthProvider = ({children}) => {
 
     const [user, setUser] = useState(null)
 
+    const [loading, setLoading] = useState(true);
+
     const createUser = (email,password)=>{
-        return createUserWithEmailAndPassword(auth,email,password);
+        setLoading(true)
+        return createUserWithEmailAndPassword(auth,email,password)
     }
 
-    const signIn = (email,password) =>{
-        signInWithEmailAndPassword(auth,email,password)
+    const login = (email,password) =>{
+        setLoading(true)
+        return signInWithEmailAndPassword(auth,email,password)
     }
 
     const LogOut = () => {
+        setLoading(true)
         return signOut(auth)
         // .then()
         // .catch(error=>{
@@ -31,6 +36,7 @@ const AuthProvider = ({children}) => {
         const unSubscribe = onAuthStateChanged(auth,currentUser=>{
             console.log('user is now auth state ', currentUser);
             setUser(currentUser);
+            setLoading(false);
         });
         return () =>{
             unSubscribe();
@@ -39,9 +45,10 @@ const AuthProvider = ({children}) => {
 
     const authInfo = {
         user,
+        loading,
         createUser,
         LogOut,
-        signIn,
+        login,
     }
 
     return (

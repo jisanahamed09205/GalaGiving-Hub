@@ -3,7 +3,7 @@
       "id": 1,
       "title": "Gala for Education Excellence",
       "image": "https://i.ibb.co/4gwvdSK/card1.jpg",
-      "price": "$100",
+      "price": "$1020",
       "description": "The Gala for Education Excellence is a prestigious event dedicated to raising funds for scholarships and educational programs in underserved communities. Join us for an evening of inspiration and philanthropy as we strive to empower the next generation with the gift of education and opportunity.",
       "color": "#FF573333"
     },
@@ -11,7 +11,7 @@
       "id": 2,
       "title": "Hope and Healing Gala",
       "image": "https://i.ibb.co/whrQzpj/card2.jpg",
-      "price": "$150",
+      "price": "$1500",
       "description": "The Hope and Healing Gala is a powerful event aimed at raising awareness and funds for mental health initiatives. With a mission to foster understanding and support, this gala offers a platform for healing, inspiration, and transformation. Join us in creating a brighter future for mental health.",
       "color": "#79C23F33"
     },
@@ -19,7 +19,7 @@
       "id": 3,
       "title": "Healthcare Heroes Gala",
       "image": "https://i.ibb.co/LSskKn3/card3.jpg",
-      "price": "$200",
+      "price": "$2100",
       "description": "The Healthcare Heroes Gala is a heartfelt tribute to the dedicated healthcare professionals who tirelessly serve our communities. This event aims to raise vital funds for medical equipment, resources, and support for local hospitals. Join us as we honor these heroes and work together for a healthier future.",
       "color": "#1976D233"
     },
@@ -27,7 +27,7 @@
       "id": 4,
       "title": "Nature Conservation Gala",
       "image": "https://i.ibb.co/JQK7JPT/card4.jpg",
-      "price": "$125",
+      "price": "$1205",
       "description": "The Nature Conservation Gala is a celebration of environmental stewardship and a commitment to preserving our natural world. Proceeds from this event go towards critical reforestation projects and wildlife preservation efforts. Join us for an evening of inspiration and camaraderie as we come together to safeguard the biodiversity and beauty of our planet. Together, we can make a lasting impact on the future of our environment.",
       "color": "#4CAF5033"
     },
@@ -35,7 +35,7 @@
       "id": 5,
       "title": "Empowerment Gala for Women",
       "image": "https://i.ibb.co/vZyd0pD/card5.png",
-      "price": "$175",
+      "price": "$1075",
       "description": "The Empowerment Gala for Women is a transformative event dedicated to advancing the lives of women through education, mentorship, and career development initiatives. This empowering evening brings together inspirational leaders, mentors, and advocates to foster a community of support and growth. Join us as we celebrate the strength and potential of women, and take meaningful steps towards a more inclusive and empowered future.",
       "color": "#FF980033"
     },
@@ -43,7 +43,7 @@
       "id": 6,
       "title": "Community Revitalization Gala",
       "image": "https://i.ibb.co/WzBKPL2/card6.jpg",
-      "price": "$180",
+      "price": "$1800",
       "description": "The Community Revitalization Gala is a dedicated effort to breathe new life into local neighborhoods through infrastructure projects, affordable housing, and community programs. This inspiring event showcases the power of collective action in building stronger, more vibrant communities. Join us for an evening of unity and progress as we work together to create a brighter future for all residents.",
       "color": "#9C27B033"
     }

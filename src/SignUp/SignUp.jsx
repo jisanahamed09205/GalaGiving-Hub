@@ -1,33 +1,81 @@
 
 import { Link } from 'react-router-dom';
 import Navbar from '../Pages/Navbar/Navbar';
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { AuthContext } from '../Provider/AuthProvider';
+import swal from "sweetalert";
+import { updateProfile } from 'firebase/auth';
 
 
 const SignUp = () => {
 
     const {createUser} = useContext(AuthContext)
 
+
+    const [signupError, setSignupError] = useState('');
+
+    const [signUpSuccess,setSignUpSuccess] =useState('');
+
+
     const handleSignUp = e => {
         e.preventDefault();
-        console.log(e.currentTarget);
-        const form = new FormData(e.currentTarget)
+        // console.log(e.currentTarget);
+        // const form = new FormData(e.currentTarget)
+
         // console.log(form.get('email'));
         // console.log(form.get('password'));
-        const name = form.get('name');
-        const email = form.get('email');
-        const password = form.get('password');
-        // console.log(name,email,password);
-        // const email = e.target.email.value;
+        // const name = form.get('name');
+
+        // const email = form.get('email');
+        // const password = form.get('password');
+
+        const name = e.target.name.value;
+        const email = e.target.email.value;
+        const password = e.target.password.value;
+        const accepted = e.target.terms.checked;
+        console.log(name,email,password,accepted);
+
+        //reset error
+        setSignupError('');
+        setSignUpSuccess('');
+
+        if(password.length < 6){
+            setSignupError(swal("Error!", "Password Should be at last 6 characters or longer !", "warning"))
+            return ;
+        }
+        else if(!/[A-Z]/.test(password)){
+            setSignupError(swal("Error!", "Your password should have at least one upper case characters or longer!", "warning"))
+            return;
+        }
+        else if(!/^(?=.*[~`!@#$%^&*()--+={}[\]|\\:;"'<>,.?/_₹]).*$/.test(password)){
+            setSignupError(swal("Error!", "Your password should at least one special characters or longer!", "warning"))
+            return;
+        }
+        else if(!accepted){
+            setSignupError(swal("Error!", "Please Accept our terms and conditions!", "warning"))
+            return ;
+        }
+        
 
         // user create
-        createUser(email,password)
+        createUser(email,password,accepted)
             .then(result => {
                 console.log(result.user);
+                // setSignUpSuccess('Your are success')
+                setSignUpSuccess(swal("Successfull!", "Your Registration Success!", "success"))
+
+                //update profile
+                updateProfile(result.user, {
+                    displayName: name,
+                    photoURL: "https://example.com/jane-q-user/profile.jpg"
+                })
+                .then( () =>console.log('profile updated'))
+                .catch()
             })
             .catch(error=>{
                 console.error(error);
+                // setSignupError(error.message);
+                setSignupError(swal("Error!", "Email Already in use!", "warning"));
             })
     }
 
@@ -80,16 +128,19 @@ const SignUp = () => {
                                 </label>
                             </div>
                         </div>
+
+
                         <div className="inline-flex items-center">
                             <label
                                 className="relative -ml-2.5 flex cursor-pointer items-center rounded-full p-3"
-                                htmlFor="checkbox"
+                                // htmlFor="checkbox"
                                 data-ripple-dark="true"
                             >
                                 <input
+                                    name="terms"
                                     type="checkbox"
                                     className="before:content[''] peer relative h-5 w-5 cursor-pointer appearance-none rounded-md border border-blue-gray-200 transition-all before:absolute before:top-2/4 before:left-2/4 before:block before:h-12 before:w-12 before:-translate-y-2/4 before:-translate-x-2/4 before:rounded-full before:bg-blue-gray-500 before:opacity-0 before:transition-opacity checked:border-pink-500 checked:bg-pink-500 checked:before:bg-pink-500 hover:before:opacity-10"
-                                    id="checkbox"
+                                    id="terms"
                                 />
                                 <span className="pointer-events-none absolute top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 text-white opacity-0 transition-opacity peer-checked:opacity-100">
                                     <svg
@@ -110,7 +161,7 @@ const SignUp = () => {
                             </label>
                             <label
                                 className="mt-px cursor-pointer select-none font-light text-gray-700"
-                                htmlFor="checkbox"
+                                htmlFor="terms"
                             >
                                 <p className="flex items-center font-sans text-sm font-normal leading-normal text-gray-700 antialiased">
                                     I agree the
@@ -123,6 +174,9 @@ const SignUp = () => {
                                 </p>
                             </label>
                         </div>
+                        {/* <div className='mb-2'>
+                            <input type="checkbox" />
+                        </div> */}
                         <button
                             className="mt-6 block w-full select-none rounded-lg bg-pink-500 py-3 px-6 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
                             // type="button"
@@ -141,6 +195,12 @@ const SignUp = () => {
                             </Link>
                         </p>
                     </form>
+                    {/* {
+                        signupError && swal("Error!", "Email Already in use!", "warning")
+                    }
+                    {
+                        signUpSuccess && swal("Successfull!", "Your Registration Success!", "success")
+                    } */}
                 </div>
             </div>
         </div>

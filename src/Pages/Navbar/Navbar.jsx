@@ -64,10 +64,10 @@ const Navbar = () => {
                 </label>
                 {
                     user ?
-                    <button onClick={handleSignOut} className="btn">SignOut</button>
+                    <button onClick={handleSignOut} className="btn normal-case">SignOut</button>
                     :
                         <Link to='/login'>
-                            <button className="btn">Login</button>
+                            <button className="btn normal-case">Login</button>
                         </Link>
                 }
             </div>

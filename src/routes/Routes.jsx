@@ -5,6 +5,7 @@ import MainLyout from "../layouts/MainLayout";
 import Login from "../Pages/Login/Login";
 import SignUp from "../SignUp/SignUp";
 import ViewDetails from "../Pages/ViewDetails/ViewDetails";
+import PrivateRoute from "./PrivateRoute";
 
 const router = createBrowserRouter([
     {
@@ -19,7 +20,7 @@ const router = createBrowserRouter([
             },
             {
                 path: '/viewDetails/:id',
-                element: <ViewDetails></ViewDetails>,
+                element: <PrivateRoute><ViewDetails></ViewDetails></PrivateRoute>,
                 loader: () => fetch('/gala.json')
             },
             {
