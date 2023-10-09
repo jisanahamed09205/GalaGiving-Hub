@@ -4,6 +4,7 @@ import ErrorPage from "../Pages/errorPage/ErrorPage";
 import MainLyout from "../layouts/MainLayout";
 import Login from "../Pages/Login/Login";
 import SignUp from "../SignUp/SignUp";
+import ViewDetails from "../Pages/ViewDetails/ViewDetails";
 
 const router = createBrowserRouter([
     {
@@ -14,6 +15,11 @@ const router = createBrowserRouter([
             {
                 path:'/',
                 element: <Home></Home>,
+                loader: () => fetch('/gala.json')
+            },
+            {
+                path: '/viewDetails/:id',
+                element: <ViewDetails></ViewDetails>,
                 loader: () => fetch('/gala.json')
             },
             {
