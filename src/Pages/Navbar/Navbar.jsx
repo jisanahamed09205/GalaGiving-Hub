@@ -36,6 +36,26 @@ const Navbar = () => {
                 Login
             </NavLink>
         </li>
+        <li>
+            <NavLink
+                to="/about"
+                className={({ isActive, isPending }) =>
+                    isPending ? "pending" : isActive ? "text-[#3a5ae6] underline" : ""
+                }
+            >
+                About
+            </NavLink>
+        </li>
+        <li>
+            <NavLink
+                to="/profile"
+                className={({ isActive, isPending }) =>
+                    isPending ? "pending" : isActive ? "text-[#3a5ae6] underline" : ""
+                }
+            >
+                Profile
+            </NavLink>
+        </li>
     </>
 
     return (
