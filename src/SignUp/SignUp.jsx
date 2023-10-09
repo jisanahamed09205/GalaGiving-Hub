@@ -9,7 +9,7 @@ import { updateProfile } from 'firebase/auth';
 
 const SignUp = () => {
 
-    const {createUser} = useContext(AuthContext)
+    const {createUser,signInWithGoogle} = useContext(AuthContext)
 
 
     const [signupError, setSignupError] = useState('');
@@ -77,6 +77,15 @@ const SignUp = () => {
                 // setSignupError(error.message);
                 setSignupError(swal("Error!", "Email Already in use!", "warning"));
             })
+    }
+    const handleGoogleSignIn = () =>{
+        signInWithGoogle()
+        .then(result=>{
+            console.log(result.user);
+        })
+        .catch(error=>{
+            console.error(error)
+        })
     }
 
     return (
@@ -195,6 +204,7 @@ const SignUp = () => {
                             </Link>
                         </p>
                     </form>
+                    <p><button onClick={handleGoogleSignIn} className='btn btn-primary w-96'>Create Account With Google</button></p>
                     {/* {
                         signupError && swal("Error!", "Email Already in use!", "warning")
                     }

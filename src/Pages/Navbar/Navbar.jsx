@@ -59,9 +59,15 @@ const Navbar = () => {
             <div className="navbar-end">
                 <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                     <div className="w-10 rounded-full">
-                        <img src={defaultUserPic} />
+                    <img src={defaultUserPic} />
+                        {/* {
+                            user ?  <img src={defaultUserPic} /> : <img>{user.photoURL}</img>
+                        } */}
                     </div>
                 </label>
+                {
+                    user && <span>{user.displayName}</span>
+                }
                 {
                     user ?
                     <button onClick={handleSignOut} className="btn normal-case">SignOut</button>

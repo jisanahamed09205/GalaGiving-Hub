@@ -10,7 +10,7 @@ import { AuthContext } from '../../Provider/AuthProvider';
 
 const Login = () => {
     
-    const {login} = useContext(AuthContext);
+    const {login,signInWithGoogle} = useContext(AuthContext);
 
     const location = useLocation();
     // console.log('login page location',location);
@@ -49,6 +49,15 @@ const Login = () => {
 
         .catch(error=>{
             console.error(error);
+        })
+    }
+    const handleGoogleSignIn = () =>{
+        signInWithGoogle()
+        .then(result=>{
+            console.log(result.user);
+        })
+        .catch(error=>{
+            console.error(error)
         })
     }
 
@@ -107,6 +116,7 @@ const Login = () => {
                             </Link>
                         </p>
                     </form>
+                    <p><button onClick={handleGoogleSignIn} className='btn btn-primary w-96'>Sign in With Google</button></p>
                 </div>
             </div>
         </div>

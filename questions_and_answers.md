@@ -19,8 +19,8 @@ console.log(greetign);
 <p>
 
 #### Answer: ?
-
-<i>Write your explanation here</i>
+# B.
+<i>It will give a reference error because I didn't declared the variable</i>
 
 </p>
 </details>
@@ -44,8 +44,8 @@ sum(1, "2");
 <p>
 
 #### Answer: ?
-
-<i>Write your explanation here</i>
+# C.
+<i>It will give "12" as a result because I am trying to add a number with string</i>
 
 </p>
 </details>
@@ -70,8 +70,8 @@ console.log(food);
 <p>
 
 #### Answer: ?
-
-<i>Write your explanation here</i>
+# A.
+<i>I just copied the first value of the food variable that's why if I change the value then it will not take the reference</i>
 
 </p>
 </details>
@@ -95,8 +95,8 @@ console.log(sayHi());
 <p>
 
 #### Answer: ?
-
-<i>Write your explanation here</i>
+# B.
+<i>In this code when I am calling the function that time I am not giving the value of name that's why it will be undefined</i>
 
 </p>
 </details>
@@ -123,8 +123,8 @@ console.log(count);
 <p>
 
 #### Answer: ?
-
-<i>Write your explanation here</i>
+# C.
+<i>The value will be 3 because I am using a forEach loop. And inside the forEach loop I am saying if the value is truthy then it will add one with count. but the first value of the array is zero and zero is a falsy. So at the first time it will not add one</i>
 
 </p>
 </details>
