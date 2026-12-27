@@ -1,32 +1,46 @@
 import {useEffect,useState} from 'react'
-import {Link,NavLink,Outlet,useNavigate} from 'react-router'
+import {Link,NavLink,Outlet,useLocation,useNavigate} from 'react-router'
+import {motion,MotionConfig} from 'motion/react'
+import {Bell,Heart,Moon,Sun} from 'lucide-react'
+import {Swiper,SwiperSlide} from 'swiper/react'
+import {A11y,Pagination} from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/pagination'
 import {galas,photos} from './data/galas'
 import {faqs,help,spend,steps,stories,tiers,voices} from './data/content'
-import {day,filterGalas,money} from './lib'
+import {day,filterGalas,money,reminders} from './lib'
 import {useStore} from './store'
+import {toast} from 'react-toastify'
+import {ask} from './ui'
 
 const total=k=>galas.reduce((s,g)=>s+g[k],0)
 export function Layout(){
-  const {user,theme,toggle}=useStore()
+  const {user,theme,toggle,orders,saved}=useStore(),{pathname}=useLocation()
+  const count=user?reminders(galas,orders.filter(o=>o.uid===user.uid),saved).length:0
   return <><header><Link to="/" className="logo">Gala<b>Giving</b></Link><nav>
-    {[['galas','Galas'],['causes','Causes'],['impact','Impact'],['get-involved','Get involved'],['about','About'],[user?'profile':'login',user?'My account':'Log in']].map(([p,t])=><NavLink key={p} to={'/'+p}>{t}</NavLink>)}
-    <button className="ghost" onClick={toggle}>{theme==='dark'?'Light':'Dark'} mode</button></nav></header>
-    <main><Outlet/></main>
+    {[['galas','Galas'],['causes','Causes'],['impact','Impact'],['get-involved','Get involved'],['about','About'],[user?'profile':'login',user?'Dashboard':'Log in']].map(([p,t])=><NavLink key={p} to={'/'+p}>{t}</NavLink>)}
+    {user&&<Link to="/profile" aria-label={`${count} reminders`}><Bell size={20}/>{count>0&&<span className="tag">{count}</span>}</Link>}
+    <button className="ghost" onClick={toggle} aria-label="Switch light or dark mode">{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button></nav></header>
+    <MotionConfig reducedMotion="user"><motion.main key={pathname} initial={{opacity:0,y:18}} animate={{opacity:1,y:0}}><Outlet/></motion.main></MotionConfig>
     <footer><div><h3>GalaGiving</h3><p>One place for charity galas, giving and volunteering.</p></div><div><Link to="/galas">Find a gala</Link><Link to="/causes">Causes</Link><Link to="/get-involved">Volunteer or sponsor</Link></div><p>Portfolio demo. All events and figures are sample data. No payment is taken.</p></footer></>
 }
-export const List=({items})=><div className="grid">{items.map(g=><Link key={g.id} to={`/galas/${g.id}`} className="card">
+function Save({id}){
+  const {user,saved,toggleSave}=useStore(),go=useNavigate(),on=saved.includes(id)
+  return <button className="save" aria-label="Save gala" aria-pressed={on} onClick={()=>user?toggleSave(id):go('/login')}><Heart size={20} fill={on?'currentColor':'none'}/></button>
+}
+export const List=({items})=><div className="grid">{items.map(g=><motion.div className="wrap" key={g.id} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><Save id={g.id}/><Link to={`/galas/${g.id}`} className="card">
   <img src={g.image} alt="" loading="lazy"/><div><span className="tag">{g.cause}</span><h3>{g.title}</h3><p>{g.city}, {day(g.date)}</p>
-  <progress value={g.raised} max={g.goal} aria-label="Funds raised"/><small>Sample: {money(g.raised)} of {money(g.goal)}</small><p><strong>{money(g.price)}</strong> per seat</p></div></Link>)}</div>
+  <progress value={g.raised} max={g.goal} aria-label="Funds raised"/><small>Sample: {money(g.raised)} of {money(g.goal)}</small><p><strong>{money(g.price)}</strong> per seat</p></div></Link></motion.div>)}</div>
 
 function Give(){
-  const {user,order}=useStore(),go=useNavigate(),[id,setId]=useState(1),[amount,setAmount]=useState(50),[msg,setMsg]=useState('')
+  const {user,order}=useStore(),go=useNavigate(),[id,setId]=useState(1),[amount,setAmount]=useState(50)
   const g=galas.find(x=>x.id===id)
-  const submit=e=>{e.preventDefault();if(!user)return go('/login',{state:'/'});order({galaId:id,seats:0,amount});setMsg('Demo donation recorded. See My account.')}
+  const submit=async e=>{e.preventDefault();if(!user)return go('/login',{state:'/'});if(await ask(`Donate ${money(amount)} to ${g.cause}? This is a demo.`,'Donate')){order({galaId:id,seats:0,amount});toast.success('Demo donation recorded.')}}
   return <form className="give" onSubmit={submit}><h2>Give now</h2>
     <label>Cause<select value={id} onChange={e=>setId(+e.target.value)}>{galas.map(x=><option key={x.id} value={x.id}>{x.cause}</option>)}</select></label>
     <div className="chips">{[25,50,100,250].map(n=><button type="button" key={n} aria-pressed={n===amount} onClick={()=>setAmount(n)}>{money(n)}</button>)}</div>
     <p>Sample: {money(amount)} could provide {Math.floor(amount/help[g.cause][0])} {help[g.cause][1]}.</p>
-    <button className="btn">{user?`Donate ${money(amount)}`:'Log in to donate'}</button><p role="status">{msg}</p></form>
+    <button className="btn">{user?`Donate ${money(amount)}`:'Log in to donate'}</button></form>
 }
 function Countdown({date}){
   const [now,setNow]=useState(Date.now)
@@ -47,7 +61,7 @@ export function Home(){
     <Spend/>
     <h2>Stories from the field</h2><div className="grid">{stories.map(([t,d])=><article className="story" key={t}><span className="tag">Sample story</span><h3>{t}</h3><p>{d}</p></article>)}</div>
     <h2>From past evenings</h2><div className="photos">{photos.map((p,i)=><img key={p} src={p} alt={`Gala photo ${i+1}`} loading="lazy"/>)}</div>
-    <h2>What supporters say</h2><div className="grid">{voices.map(([n,q])=><blockquote key={n}>{q}<footer>{n}, Sample review</footer></blockquote>)}</div>
+    <h2>What supporters say</h2><Swiper modules={[Pagination,A11y]} pagination={{clickable:true}} spaceBetween={20} breakpoints={{700:{slidesPerView:2}}}>{voices.map(([n,q])=><SwiperSlide key={n}><blockquote>{q}<footer>{n}, Sample review</footer></blockquote></SwiperSlide>)}</Swiper>
     <h2>Questions</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
     <Join title="Get gala news" button="Subscribe" store="gg-news"/></>
 }
